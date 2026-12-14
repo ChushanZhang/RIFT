@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>RIFT — Keep the Future, Drop the Rollout</title>
+  <meta name="description" content="RIFT builds a future representation in one backbone pass, enabling future-aware robot actions without iterative video generation. Research, results, and real-world demonstrations.">
+  <meta property="og:title" content="RIFT — Keep the Future, Drop the Rollout">
+  <meta property="og:description" content="Rollout-free Imagination via Future Tokens. One-pass future conditioning for world action models.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chushanzhang.github.io/RIFT/">
+  <meta property="og:image" content="https://chushanzhang.github.io/RIFT/assets/basket-poster.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="wordmark" href="#top" aria-label="RIFT home"><img class="anu-logo" src="assets/anu-logo-black.svg" alt="Australian National University" width="213" height="75"><span class="brand-name">RIFT</span></a>
+      <div class="nav-links"><a href="#method">Method</a><a href="#results">Results</a><a href="#futures">Explore</a><a class="nav-code" href="https://github.com/ChushanZhang/RIFT" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a></div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="signal-dot"></span> RIFT <span class="eyebrow-divider">/</span> WORLD ACTION MODELS</p>
+      <h1 id="hero-title">Keep the future.<br><span>Drop the rollout.</span></h1>
+      <p class="expansion" aria-label="RIFT stands for Rollout-free Imagination via Future Tokens"><b>R</b>ollout-free <b>I</b>magination via <b>F</b>uture <b>T</b>okens</p>
+      <p class="hero-deck">RIFT constructs a future K/V cache in one backbone pass<br>and reuses it throughout action denoising.</p>
+      <div class="authors" aria-label="Authors">
+        <span>Chushan Zhang<sup>1,2</sup></span>
+        <span>Jinguang Tong<sup>1</sup></span>
+        <span>Xuesong Li<sup>1</sup></span>
+        <span>Yikai Wang<sup>3,*</sup></span>
+        <span>Hongdong Li<sup>1,*</sup></span>
+      </div>
+      <p class="affiliations" aria-label="Author affiliations">
+        <span><sup>1</sup>Australian National University</span>
+        <span><sup>2</sup>FreiNexus</span>
+        <span><sup>3</sup>Beijing Normal University</span>
+      </p>
+      <p class="author-note"><sup>*</sup>Corresponding authors</p>
+      <div class="resource-links">
+        <a class="button primary" href="https://arxiv.org/abs/2608.11521" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5zM12 2v5h4M8 11h5M8 14h5"/></svg>Read the paper <span aria-hidden="true">↗</span></a>
+        <a class="button" href="https://github.com/ChushanZhang/RIFT" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+        <a class="button" href="https://huggingface.co/PoopBear/RIFT" target="_blank" rel="noopener">Model weights <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section id="demos" class="demo-section wrap" aria-label="Real-world robot demonstrations">
+      <div class="section-line"><span><span class="signal-dot"></span> IN THE REAL WORLD</span><span>Galaxea R1 Lite</span></div>
+      <div class="video-stage">
+        <video id="demo-video" controls autoplay muted loop playsinline preload="metadata" poster="assets/basket-poster.jpg" aria-label="RIFT autonomously stacking baskets, shown at 1.5 times speed"><source src="assets/basket.mp4" type="video/mp4">Your browser does not support embedded video. <a href="assets/basket.mp4">Download the basket stacking demonstration.</a></video>
+        <div class="video-badge" aria-hidden="true"><span>RIFT</span><span id="demo-index">01 / 03</span></div>
+      </div>
+      <div class="demo-selector" role="group" aria-label="Choose a robot demonstration">
+        <button class="demo-choice selected" type="button" data-demo="basket" aria-pressed="true"><img src="assets/basket-poster.jpg" alt="" width="96" height="54"><span><small>TASK 01</small><strong>Basket stacking</strong></span><span class="choice-arrow" aria-hidden="true">↗</span></button>
+        <button class="demo-choice" type="button" data-demo="tube" aria-pressed="false"><img src="assets/tube-poster.jpg" alt="" width="96" height="54"><span><small>TASK 02</small><strong>Test-tube mixing</strong></span><span class="choice-arrow" aria-hidden="true">↗</span></button>
+        <button class="demo-choice" type="button" data-demo="sorting" aria-pressed="false"><img src="assets/sorting-poster.jpg" alt="" width="96" height="54"><span><small>TASK 03</small><strong>Object sorting</strong></span><span class="choice-arrow" aria-hidden="true">↗</span></button>
+      </div>
+      <p class="caption" id="demo-caption" aria-live="polite">Autonomous real-world execution. Basket stacking is shown at 1.5× speed; the other demonstrations at 2×.</p>
+    </section>
+
+    <section class="metrics wrap" aria-label="Key research results">
+      <div><strong>98.8<span>%</span></strong><span>LIBERO success</span><small>40 manipulation tasks</small></div>
+      <div><strong>3.1–9.2<span>×</span></strong><span>Faster inference</span><small>vs. evaluated rollout methods</small></div>
+      <div><strong>81.1<span>%</span></strong><span>LIBERO-Plus success</span><small>Without further training</small></div>
+      <div><strong>92.6<span>%</span></strong><span>RoboTwin randomized</span><small>92.9% on clean scenes</small></div>
+    </section>
+
+    <section id="overview" class="section wrap overview" aria-labelledby="overview-title">
+      <div class="section-heading"><p class="eyebrow">01 / OVERVIEW</p><h2 id="overview-title">Future conditioning<br>without video rollout</h2></div>
+      <div class="prose"><p>World action models use predicted futures to guide robot actions. But generating those futures with iterative video rollout makes each decision expensive.</p><p>Our interventions separate the <em>representation</em> that an action expert reads from the computation that produces it. A fixed, final-clean future cache nearly preserves execution in the evaluated co-denoising models—even though producing that cache still requires rollout.</p><p><strong>RIFT learns to build the future cache directly.</strong> Learned anticipation tokens create the complete future key/value cache in one backbone pass. The action expert reuses that cache throughout action denoising, keeping future conditioning with no iterative video generation at deployment.</p><a class="text-link" href="https://arxiv.org/html/2608.11521v3#S3" target="_blank" rel="noopener">Read the intervention study <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section id="method" class="section method-section" aria-labelledby="method-title">
+      <div class="wrap">
+        <div class="section-heading centered"><p class="eyebrow">02 / METHOD</p><h2 id="method-title">One-pass future-token imagination</h2><p>A single backbone pass produces the future cache used at every action-denoising step.</p></div>
+        <div class="pipeline" aria-label="RIFT deployment: current observation and learned anticipation tokens enter one video-backbone pass, producing a fixed future cache reused by action denoising">
+          <div class="pipeline-step"><span class="step-number">01</span><div class="observation-visual"><img src="assets/futures/libero/s0/rift/frame_0.png" alt="Current LIBERO scene with a robot arm and bowls" width="448" height="224" loading="lazy"></div><h3>Current observation</h3><p>Current observations<br>+ language instruction</p></div>
+          <span class="pipeline-arrow" aria-hidden="true">→</span>
+          <div class="pipeline-step"><span class="step-number">02</span><div class="token-visual" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><h3>Backbone prefill</h3><p>Anticipation tokens<br>+ the video backbone</p></div>
+          <span class="pipeline-arrow" aria-hidden="true">→</span>
+          <div class="pipeline-step"><span class="step-number">03</span><div class="cache-visual" aria-hidden="true"><div>K <i></i><i></i><i></i><i></i></div><div>V <i></i><i></i><i></i><i></i></div></div><h3>Future K/V cache</h3><p>A fixed K/V cache<br>at every backbone layer</p></div>
+          <span class="pipeline-arrow" aria-hidden="true">→</span>
+          <div class="pipeline-step"><span class="step-number">04</span><div class="action-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span>↻</span></div><h3>Action denoising</h3><p>Action denoising reuses<br>the same future cache</p></div>
+        </div>
+        <p class="method-note">“One pass” refers to constructing the future cache. The action expert still performs action denoising.</p>
+        <details class="method-details" open><summary>Training & deployment architecture <span aria-hidden="true">+</span></summary><a href="assets/method.png" target="_blank" rel="noopener" aria-label="Open the full-resolution RIFT training and deployment diagram"><img src="assets/method.png" alt="Paper Figure 3. Deployment uses first-frame and anticipation tokens, one video backbone pass, a fixed future K/V cache, and an action expert. Training combines native video co-training, action loss, conditional flow matching, and a stopped-gradient diagnostic probe." width="1440" height="620" loading="lazy"></a><p class="caption">Video co-training and conditional flow matching shape the future representation during training. Auxiliary readout heads and ground-truth futures are absent from policy-only deployment.</p></details>
+      </div>
+    </section>
+
+    <section id="results" class="section wrap" aria-labelledby="results-title">
+      <div class="section-heading"><p class="eyebrow">03 / RESULTS</p><h2 id="results-title">Success rates and inference latency</h2><p>Simulation and real-world results, including clean-to-random transfer from the latest manuscript appendix. Every baseline except LingBot-VA, a different architecture with embodied pretraining, shares RIFT’s <span class="nowrap">Wan2.2-5B</span> <span class="nowrap">Fast-WAM</span> backbone.</p></div>
+      <div class="segmented" role="tablist" aria-label="Evaluation benchmark">
+        <button id="tab-libero" role="tab" aria-selected="true" aria-controls="result-panel" data-benchmark="libero" tabindex="0">LIBERO</button>
+        <button id="tab-plus" role="tab" aria-selected="false" aria-controls="result-panel" data-benchmark="plus" tabindex="-1">LIBERO-Plus</button>
+        <button id="tab-robotwin" role="tab" aria-selected="false" aria-controls="result-panel" data-benchmark="robotwin" tabindex="-1">RoboTwin 2.0</button>
+        <button id="tab-c2r" role="tab" aria-selected="false" aria-controls="result-panel" data-benchmark="c2r" tabindex="-1">RoboTwin C2R</button>
+        <button id="tab-real" role="tab" aria-selected="false" aria-controls="result-panel" data-benchmark="real" tabindex="-1">Real world</button>
+      </div>
+      <div id="result-panel" role="tabpanel" aria-labelledby="tab-libero" tabindex="0">
+        <div class="result-head"><div><h3 id="chart-title">Success vs. action-chunk latency</h3><p id="chart-subtitle">One NVIDIA A800 · up and to the left is better</p></div><div class="result-highlight"><strong id="result-big">98.8 <span>%</span></strong><span id="result-detail"><span class="result-line">RIFT at 247.9 ms per action chunk</span><span class="result-line">+2.0 pp success, +12.2 ms vs. Fast-WAM</span><span class="result-line">3.1–9.2× faster than rollout-based methods</span></span></div></div>
+        <div id="result-chart" class="viz" role="group" aria-label="LIBERO: success rate plotted against latency per action chunk. Exact values are in the table below."></div>
+        <p class="caption viz-note" id="result-note" hidden></p>
+        <div class="table-scroll"><table id="result-table"><caption class="sr-only">LIBERO benchmark results</caption><thead></thead><tbody></tbody></table></div>
+        <p class="caption protocol" id="result-protocol"></p>
+        <details id="c2r-details" class="c2r-details" hidden>
+          <summary>Per-task C2R success rates · all 50 tasks</summary>
+          <p class="caption">Success rates (%), with 100 randomized evaluation episodes per task. Bold marks the highest nonzero score in each row, including ties. <a href="assets/data/robotwin-c2r.csv" download>Download CSV ↗</a></p>
+          <div class="table-scroll" role="region" aria-label="Per-task RoboTwin C2R results" tabindex="0">
+            <table id="c2r-task-table"><caption class="sr-only">RoboTwin C2R success rates (%) across all 50 tasks</caption><thead><tr><th scope="col">Task</th><th scope="col">Fast-WAM (Uncond)</th><th scope="col">Fast-WAM-Joint</th><th scope="col">RIFT</th></tr></thead><tbody>
+              <tr><th scope="row">adjust_bottle</th><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+              <tr><th scope="row">beat_block_hammer</th><td>0.0</td><td><strong>1.0</strong></td><td><strong>1.0</strong></td></tr>
+              <tr><th scope="row">blocks_ranking_rgb</th><td>0.0</td><td><strong>1.0</strong></td><td><strong>1.0</strong></td></tr>
+              <tr><th scope="row">blocks_ranking_size</th><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+              <tr><th scope="row">click_alarmclock</th><td>25.0</td><td><strong>60.0</strong></td><td>34.0</td></tr>
+              <tr><th scope="row">click_bell</th><td>20.0</td><td><strong>32.0</strong></td><td>15.0</td></tr>
+              <tr><th scope="row">dump_bin_bigbin</th><td>0.0</td><td><strong>1.0</strong></td><td><strong>1.0</strong></td></tr>
+              <tr><th scope="row">grab_roller</th><td>0.0</td><td><strong>4.0</strong></td><td>3.0</td></tr>
+              <tr><th scope="row">handover_block</th><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+              <tr><th scope="row">handover_mic</th><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+              <tr><th scope="row">hanging_mug</th><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+              <tr><th scope="row">lift_pot</th><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+              <tr><th scope="row">move_can_pot</th><td>0.0</td><td>0.0</td><td><strong>1.0</strong></td></tr>
+              <tr><th scope="row">move_pillbottle_pad</th><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+              <tr><th scope="row">move_playingcard_away</th><td>0.0</td><td>0.0</td><td><strong>1.0</strong></td></tr>
+              <tr><th scope="row">move_stapler_pad</th><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+              <tr><th scope="row">open_laptop</th><td>0.0</td><td><strong>3.0</strong></td><td><strong>3.0</strong></td></tr>
+              <tr><th scope="row">open_microwave</th><td>0.0</td><td><strong>13.0</strong></td><td>2.0</td></tr>
+              <tr><th scope="row">pick_diverse_bottles</th><td>2.0</td><td>8.0</td><td><strong>17.0</strong></td></tr>
+              <tr><th scope="row">pick_dual_bottles</th><td>0.0</td><td>9.0</td><td><strong>23.0</strong></td></tr>
+              <tr><th scope="row">place_a2b_left</th><td>0.0</td><td>0.0</td><td><strong>4.0</strong></td></tr>
+              <tr><th scope="row">place_a2b_right</th><td>0.0</td><td><strong>1.0</strong></td><td><strong>1.0</strong></td></tr>
+              <tr><th scope="row">place_bread_basket</th><td>0.0</td><td>4.0</td><td><strong>11.0</strong></td></tr>
+              <tr><th scope="row">place_bread_skillet</th><td>0.0</td><td><strong>5.0</strong></td><td>0.0</td></tr>
+              <tr><th scope="row">place_burger_fries</th><td>0.0</td><td><strong>16.0</strong></td><td>7.0</td></tr>
+              <tr><th scope="row">place_can_basket</th><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+              <tr><th scope="row">place_cans_plasticbox</th><td>0.0</td><td>2.0</td><td><strong>3.0</strong></td></tr>
+              <tr><th scope="row">place_container_plate</th><td>0.0</td><td>1.0</td><td><strong>11.0</strong></td></tr>
+              <tr><th scope="row">place_dual_shoes</th><td>0.0</td><td>1.0</td><td><strong>2.0</strong></td></tr>
+              <tr><th scope="row">place_empty_cup</th><td>0.0</td><td>0.0</td><td><strong>1.0</strong></td></tr>
+              <tr><th scope="row">place_fan</th><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+              <tr><th scope="row">place_mouse_pad</th><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+              <tr><th scope="row">place_object_basket</th><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+              <tr><th scope="row">place_object_scale</th><td>0.0</td><td><strong>1.0</strong></td><td><strong>1.0</strong></td></tr>
+              <tr><th scope="row">place_object_stand</th><td>1.0</td><td>0.0</td><td><strong>4.0</strong></td></tr>
+              <tr><th scope="row">place_phone_stand</th><td>0.0</td><td>0.0</td><td><strong>2.0</strong></td></tr>
+              <tr><th scope="row">place_shoe</th><td>1.0</td><td>0.0</td><td><strong>6.0</strong></td></tr>
+              <tr><th scope="row">press_stapler</th><td>9.0</td><td>19.0</td><td><strong>27.0</strong></td></tr>
+              <tr><th scope="row">put_bottles_dustbin</th><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+              <tr><th scope="row">put_object_cabinet</th><td>0.0</td><td>0.0</td><td><strong>2.0</strong></td></tr>
+              <tr><th scope="row">rotate_qrcode</th><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+              <tr><th scope="row">scan_object</th><td>0.0</td><td><strong>1.0</strong></td><td><strong>1.0</strong></td></tr>
+              <tr><th scope="row">shake_bottle</th><td>13.0</td><td>27.0</td><td><strong>38.0</strong></td></tr>
+              <tr><th scope="row">shake_bottle_horizontally</th><td>11.0</td><td>23.0</td><td><strong>38.0</strong></td></tr>
+              <tr><th scope="row">stack_blocks_three</th><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+              <tr><th scope="row">stack_blocks_two</th><td>0.0</td><td>0.0</td><td><strong>1.0</strong></td></tr>
+              <tr><th scope="row">stack_bowls_three</th><td>0.0</td><td>0.0</td><td><strong>2.0</strong></td></tr>
+              <tr><th scope="row">stack_bowls_two</th><td>0.0</td><td>2.0</td><td><strong>6.0</strong></td></tr>
+              <tr><th scope="row">stamp_seal</th><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+              <tr><th scope="row">turn_switch</th><td>9.0</td><td>4.0</td><td><strong>11.0</strong></td></tr>
+            </tbody></table>
+          </div>
+        </details>
+      </div>
+      <noscript><p>Interactive benchmark tables require JavaScript. <a href="https://arxiv.org/html/2608.11521v3#S5">Read results in the released paper.</a> <a href="assets/data/robotwin-c2r.csv" download>Download the latest C2R results as CSV.</a></p></noscript>
+      <a class="text-link" href="https://arxiv.org/html/2608.11521v3#S5" target="_blank" rel="noopener">Released paper: evaluation protocols and results <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section id="futures" class="section future-section" aria-labelledby="futures-title">
+      <div class="wrap">
+        <div class="section-heading centered"><p class="eyebrow">04 / VISUALIZATIONS</p><h2 id="futures-title">Matched future visualizations</h2><p>Fast-WAM-Joint and RIFT future decodes from matched initial states<br>on LIBERO and RoboTwin.</p></div>
+        <div class="future-controls"><div class="segmented compact" role="group" aria-label="Future visualization benchmark"><button type="button" data-future-benchmark="libero" aria-pressed="true">LIBERO</button><button type="button" data-future-benchmark="robotwin" aria-pressed="false">RoboTwin 2.0</button></div><label for="scene-select">Task <select id="scene-select"><option value="0">Spatial · Place the bowl</option><option value="1">Object · Pick up the soup</option><option value="2">Goal · Open the drawer</option><option value="3">Long · Put away both objects</option></select></label></div>
+        <p class="task-instruction" id="task-instruction">“Pick up the black bowl between the plate and the ramekin and place it on the plate.”</p>
+        <div class="future-pair"><figure><div class="frame-label"><strong>Fast-WAM-Joint</strong><span>Iterative rollout</span></div><img id="joint-frame" src="assets/futures/libero/s0/joint/frame_0.png" alt="Fast-WAM-Joint, LIBERO bowl task, observed frame 0" width="448" height="224" loading="lazy"></figure><figure class="rift-frame"><div class="frame-label"><strong>RIFT <span class="mini-tag">OURS</span></strong><span>One-pass representation</span></div><img id="rift-frame" src="assets/futures/libero/s0/rift/frame_0.png" alt="RIFT, LIBERO bowl task, observed frame 0" width="448" height="224" loading="lazy"></figure></div>
+        <div class="timeline"><button id="future-play" class="round-button" type="button" aria-label="Play future frames" aria-pressed="false">▶</button><div class="slider-wrap"><label class="sr-only" for="frame-slider">Future frame</label><input id="frame-slider" type="range" min="0" max="4" step="1" value="0" aria-valuetext="Frame 0, current observation"><div class="frame-ticks" aria-hidden="true"><span>Observed</span><span>+2</span><span>+4</span><span>+6</span><span>+8</span></div></div><output for="frame-slider" id="frame-output">Frame 0</output></div>
+        <p class="caption">These are diagnostic video decodes, not videos generated during robot control. Similar visual evolution does not establish cache equivalence. Frames are shown at discrete offsets 0, 2, 4, 6, and 8.</p>
+      </div>
+    </section>
+
+    <section id="resources" class="section wrap resources-section" aria-labelledby="resources-title"><div class="section-heading"><p class="eyebrow">05 / RESOURCES</p><h2 id="resources-title">Code, checkpoints, and datasets</h2></div><div class="resource-grid"><a href="https://github.com/ChushanZhang/RIFT" target="_blank" rel="noopener"><span>01 / IMPLEMENTATION</span><h3>Source code <span aria-hidden="true">↗</span></h3><p>Training, data preparation, and evaluation instructions.</p></a><a href="https://huggingface.co/PoopBear/RIFT" target="_blank" rel="noopener"><span>02 / CHECKPOINTS</span><h3>Model checkpoints <span aria-hidden="true">↗</span></h3><p>Released weights and matching configurations.</p></a><div><span>03 / TRAINING DATA</span><h3>Benchmark datasets</h3><p>The FastWAM-preprocessed data used by the release.</p><div class="data-links"><a href="https://huggingface.co/datasets/yuanty/LIBERO-fastwam" target="_blank" rel="noopener">LIBERO ↗</a><a href="https://huggingface.co/datasets/yuanty/robotwin2.0-fastwam" target="_blank" rel="noopener">RoboTwin ↗</a></div></div></div></section>
+
+    <section id="citation" class="wrap citation-section" aria-labelledby="citation-title"><div class="citation-heading"><h2 id="citation-title">Citation</h2><button id="copy-citation" class="button" type="button">Copy BibTeX</button></div><pre><code id="bibtex">@article{zhang2026rift,
+  title={Keep the Future, Drop the Rollout: RIFT for World Action Models},
+  author={Zhang, Chushan and Tong, Jinguang and Li, Xuesong and
+          Wang, Yikai and Li, Hongdong},
+  journal={arXiv preprint arXiv:2608.11521},
+  year={2026},
+  url={https://arxiv.org/abs/2608.11521}
+}</code></pre><p id="copy-status" class="caption" role="status" aria-live="polite"></p></section>
+  </main>
+  <footer class="wrap footer"><div><a class="wordmark" href="#top">RIFT</a><p>Keep the future. Drop the rollout.</p></div><p>Research & results: <a href="https://arxiv.org/abs/2608.11521v3">arXiv</a></p><a class="back-top" href="#top">Back to top ↑</a></footer>
+</body>
+</html>

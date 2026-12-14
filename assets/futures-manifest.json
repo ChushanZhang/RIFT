@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "benchmarks": {
+    "libero": {
+      "title": "Imagined future: Fast-WAM-Joint (iterative diffusion) vs RIFT (one pass)",
+      "output_stem": "future_compare_libero",
+      "frame_ids": [0, 2, 4, 6, 8],
+      "methods": [
+        {
+          "key": "joint",
+          "label": "Fast-WAM-Joint"
+        },
+        {
+          "key": "rift",
+          "label": "RIFT"
+        }
+      ],
+      "scenes": [
+        {
+          "key": "s0",
+          "label": "s0 libero_s t0",
+          "suite": "libero_spatial",
+          "task_id": 0,
+          "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate"
+        },
+        {
+          "key": "s1",
+          "label": "s1 libero_o t0",
+          "suite": "libero_object",
+          "task_id": 0,
+          "instruction": "pick up the alphabet soup and place it in the basket"
+        },
+        {
+          "key": "s2",
+          "label": "s2 libero_g t0",
+          "suite": "libero_goal",
+          "task_id": 0,
+          "instruction": "open the middle drawer of the cabinet"
+        },
+        {
+          "key": "s3",
+          "label": "s3 libero_1 t0",
+          "suite": "libero_10",
+          "task_id": 0,
+          "instruction": "put both the alphabet soup and the tomato sauce in the basket"
+        }
+      ]
+    },
+    "robotwin": {
+      "title": "RoboTwin imagined future: Fast-WAM-Joint (iterative diffusion) vs RIFT (one pass)",
+      "output_stem": "future_compare_robotwin",
+      "frame_ids": [0, 2, 4, 6, 8],
+      "methods": [
+        {
+          "key": "fastwam",
+          "label": "Fast-WAM-Joint"
+        },
+        {
+          "key": "rift",
+          "label": "RIFT"
+        }
+      ],
+      "scenes": [
+        {
+          "key": "s0",
+          "label": "s0 Open Microwave",
+          "episode": 50,
+          "instruction": "Open the medium microwave by pulling its handle."
+        },
+        {
+          "key": "s1",
+          "label": "s1 Place Shoe",
+          "episode": 100,
+          "instruction": "Move the lace-up black and white shoe from the table to the mat in one fluid motion"
+        },
+        {
+          "key": "s2",
+          "label": "s2 Stack Blocks",
+          "episode": 200,
+          "instruction": "Reposition red block, green block, and blue block to the middle and arrange blue block above green block and green block above red block."
+        },
+        {
+          "key": "s3",
+          "label": "s3 Put Object in Cabinet",
+          "episode": 150,
+          "instruction": "Pull open the drawer of the light wood cabinet and place the rounded gray mouse inside."
+        }
+      ]
+    }
+  }
+}
