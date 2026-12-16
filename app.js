@@ -66,16 +66,13 @@ const benchmarks = {
       { name: 'LingBot-VA', score: 2270.3, cells: ['98.5 ± 0.08', '2270.3', 'Yes', 'Yes'] },
       { name: 'RIFT', score: 247.9, cells: ['98.8 ± 0.17', '247.9', 'Yes', 'No'] },
     ],
-    protocol: 'Success rates show the mean ± standard deviation across three runs of 2,000 trials each (40 tasks, 50 episodes per task). We measured latency on one NVIDIA A800 using each method’s original denoising configuration. RIFT’s latency includes cache prefill and action denoising but excludes optional diagnostic readouts. We used released checkpoints for Fast-WAM, PFD, and LingBot-VA and matched reproductions for Joint and IDM. Table 1 rounds latency to whole milliseconds. We report it here to 0.1 ms.',
+    protocol: 'Success rates show the mean ± standard deviation across three runs of 2,000 trials each (40 tasks, 50 episodes per task). We measured latency on one NVIDIA A800 using each method’s original denoising configuration. RIFT’s latency includes cache prefill and action denoising but excludes optional diagnostic readouts. We used released checkpoints for Fast-WAM, PFD, and LingBot-VA and matched reproductions for Joint and IDM.',
     note: b => {
       const ups = speedups(b, 1);
       const say = s => `{${s.row.name} (${s.formula} = ${s.ratio}×)}`;
       const family = ups.filter(s => methodInfo[s.row.name].fastwam).map(say);
       const other = ups.filter(s => !methodInfo[s.row.name].fastwam).map(say);
-      // The paper's Rel. latency column: every method's latency over Fast-WAM's, in table order.
-      const base = rowOf(b, 'Fast-WAM');
-      const relative = b.rows.filter(row => row !== base).map(row => `{${row.name} ${ratio(row.cells[1], base.cells[1])}×}`);
-      return `The latency axis is logarithmic. Whiskers show ±1 standard deviation across three runs. Dividing each rollout baseline’s latency by RIFT’s gives the speedup over ${family.join(', ')}, and ${other.join(', ')}. Table 1 uses Fast-WAM ({${base.cells[1]} ms}) as the reference for relative latency, giving ${relative.slice(0, -1).join(', ')} and ${relative[relative.length - 1]}.`;
+      return `The latency axis is logarithmic. Whiskers show ±1 standard deviation across three runs. Dividing each rollout baseline’s latency by RIFT’s gives the speedup over ${family.join(', ')}, and ${other.join(', ')}.`;
     },
     chart: {
       type: 'scatter', label: 'success rate plotted against latency per action chunk',
@@ -101,7 +98,7 @@ const benchmarks = {
       { name: 'Fast-WAM-IDM', score: 71.36, cells: ['71.36', '46.22', '69.10', '61.77', '81.51'] },
       { name: 'RIFT', score: 81.07, cells: ['81.07', '59.97', '77.48', '81.64', '82.56'] },
     ],
-    protocol: 'We ran one rollout per variant using initial-state index 0 and the benchmark instructions, with no further training. Each of the 10,030 variants contributes equally to overall success. Bars show point estimates for the overall result and four perturbation categories. Table 6 gives the full breakdown.',
+    protocol: 'We ran one rollout per variant using initial-state index 0 and the benchmark instructions, with no further training. Each of the 10,030 variants contributes equally to overall success. Bars show point estimates for the overall result and four perturbation categories.',
     note: b => {
       const leads = b.chart.columns.map(column => leadOver(b, column.cell));
       const names = [...new Set(leads.map(lead => lead.name))];
@@ -146,7 +143,7 @@ const benchmarks = {
       { name: 'LingBot-VA', score: 91.4, cells: ['92.4', '91.4', 'Yes', 'Yes'] },
       { name: 'RIFT', score: 92.6, cells: ['92.9', '92.6', 'Yes', 'No'] },
     ],
-    protocol: 'We evaluated one checkpoint per method over 100 trials per task in each setting (Table 2). Fast-WAM, Fast-WAM-Joint, PFD, and RIFT use 2,500 clean and 25,000 randomized demonstrations. LingBot-VA also uses external embodied pretraining. Dots show point estimates.',
+    protocol: 'We evaluated one checkpoint per method over 100 trials per task in each setting. Fast-WAM, Fast-WAM-Joint, PFD, and RIFT use 2,500 clean and 25,000 randomized demonstrations. LingBot-VA also uses external embodied pretraining. Dots show point estimates.',
     order: ['Fast-WAM', 'PFD', 'Fast-WAM-Joint', 'RIFT', 'LingBot-VA'],
     note: b => {
       const rift = rowOf(b, 'RIFT');
@@ -211,7 +208,7 @@ const benchmarks = {
       { name: 'Fast-WAM-Joint', score: 39.3, cells: ['32 / 50', '19 / 50', '8 / 50', '39.3', '1069'] },
       { name: 'RIFT', score: 45.3, cells: ['36 / 50', '22 / 50', '10 / 50', '45.3', '420'] },
     ],
-    protocol: '50 trials per task, 150 total per method. Per-task cells report successes / trials. All three methods train for 10 epochs on the same task-specific RoboCOIN demonstrations with three RGB camera views. Real-world latency is measured on an NVIDIA RTX 4090, separately from the A800 simulation benchmark. “Sorting” corresponds to Object Classification in paper Table 3. Videos above are selected demonstrations, not an aggregate success estimate.',
+    protocol: '50 trials per task, 150 total per method. Per-task cells report successes / trials. All three methods train for 10 epochs on the same task-specific RoboCOIN demonstrations with three RGB camera views. Real-world latency is measured on an NVIDIA RTX 4090, separately from the A800 simulation benchmark. Videos above are selected demonstrations, not an aggregate success estimate.',
     note: b => {
       const rift = rowOf(b, 'RIFT');
       const base = rowOf(b, 'Fast-WAM');
@@ -745,8 +742,7 @@ function drawChart() {
   else renderMatrix(stage, data, width);
   wireMarks(chart);
 }
-// The accessible twin of the chart: the published headers, rows and cells, in the published row
-// order (paper Tables 1-3), with nothing added. Only the key glyph (aria-hidden) is new.
+// Keep the accessible data table in the original row order.
 function renderTable(data, tabName) {
   const table = document.querySelector('#result-table');
   table.querySelector('caption').textContent = `${tabName} benchmark results`;

@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://chushanzhang.github.io/RIFT/assets/basket-poster.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -88,7 +88,7 @@
           <div class="pipeline-step"><span class="step-number">04</span><div class="action-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span>↻</span></div><h3>Action denoising</h3><p>Action denoising reuses<br>the same future cache</p></div>
         </div>
         <p class="method-note">“One pass” refers to constructing the future cache. The action expert still performs action denoising.</p>
-        <details class="method-details" open><summary>Training & deployment architecture <span aria-hidden="true">+</span></summary><a href="assets/method.png" target="_blank" rel="noopener" aria-label="Open the full-resolution RIFT training and deployment diagram"><img src="assets/method.png" alt="Paper Figure 3. Deployment uses first-frame and anticipation tokens, one video backbone pass, a fixed future K/V cache, and an action expert. Training combines native video co-training, action loss, conditional flow matching, and a stopped-gradient diagnostic probe." width="1440" height="620" loading="lazy"></a><p class="caption">Video co-training and conditional flow matching shape the future representation during training. Auxiliary readout heads and ground-truth futures are absent from policy-only deployment.</p></details>
+        <details class="method-details" open><summary>Training & deployment architecture <span aria-hidden="true">+</span></summary><a href="assets/method.png" target="_blank" rel="noopener" aria-label="Open the full-resolution RIFT training and deployment diagram"><img src="assets/method.png" alt="RIFT deployment uses first-frame and anticipation tokens, one video backbone pass, a fixed future K/V cache, and an action expert. Training combines native video co-training, action loss, conditional flow matching, and a stopped-gradient diagnostic probe." width="1440" height="620" loading="lazy"></a><p class="caption">Video co-training and conditional flow matching shape the future representation during training. Auxiliary readout heads and ground-truth futures are absent from policy-only deployment.</p></details>
       </div>
     </section>
 
