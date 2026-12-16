@@ -66,16 +66,16 @@ const benchmarks = {
       { name: 'LingBot-VA', score: 2270.3, cells: ['98.5 ± 0.08', '2270.3', 'Yes', 'Yes'] },
       { name: 'RIFT', score: 247.9, cells: ['98.8 ± 0.17', '247.9', 'Yes', 'No'] },
     ],
-    protocol: 'Success is mean ± standard deviation across three runs of 2,000 trials each (40 tasks, 50 episodes per task per run). Latency uses each method’s original denoising configuration on one A800. RIFT includes cache prefill and action denoising; optional diagnostic readouts are excluded. Fast-WAM, PFD, and LingBot-VA use released checkpoints; Joint and IDM are matched reproductions. LingBot-VA also uses embodied pretraining. Source: paper Table 1; decimal latency values from the accompanying manuscript.',
+    protocol: 'Success rates show the mean ± standard deviation across three runs of 2,000 trials each (40 tasks, 50 episodes per task). We measured latency on one NVIDIA A800 using each method’s original denoising configuration. RIFT’s latency includes cache prefill and action denoising but excludes optional diagnostic readouts. We used released checkpoints for Fast-WAM, PFD, and LingBot-VA and matched reproductions for Joint and IDM. Table 1 rounds latency to whole milliseconds. We report it here to 0.1 ms.',
     note: b => {
       const ups = speedups(b, 1);
-      const say = s => `{${s.row.name} ${s.formula} = ${s.ratio}×}`;
+      const say = s => `{${s.row.name} (${s.formula} = ${s.ratio}×)}`;
       const family = ups.filter(s => methodInfo[s.row.name].fastwam).map(say);
       const other = ups.filter(s => !methodInfo[s.row.name].fastwam).map(say);
       // The paper's Rel. latency column: every method's latency over Fast-WAM's, in table order.
       const base = rowOf(b, 'Fast-WAM');
       const relative = b.rows.filter(row => row !== base).map(row => `{${row.name} ${ratio(row.cells[1], base.cells[1])}×}`);
-      return `Latency uses a log axis, so equal gaps are equal ratios; whiskers are ± one standard deviation over three runs. RIFT’s speed-up over the rollout-based methods is ${family.join(' and ')} within the Fast-WAM family, and ${other.join(', ')} for the other architecture: the {${span(ups.map(s => s.ratio))}×} quoted at the top of the page. The paper’s Rel. latency column divides by Fast-WAM’s {${base.cells[1]} ms} instead: ${relative.slice(0, -1).join(', ')} and ${relative[relative.length - 1]}.`;
+      return `The latency axis is logarithmic. Whiskers show ±1 standard deviation across three runs. Dividing each rollout baseline’s latency by RIFT’s gives the speedup over ${family.join(', ')}, and ${other.join(', ')}. Table 1 uses Fast-WAM ({${base.cells[1]} ms}) as the reference for relative latency, giving ${relative.slice(0, -1).join(', ')} and ${relative[relative.length - 1]}.`;
     },
     chart: {
       type: 'scatter', label: 'success rate plotted against latency per action chunk',
@@ -101,7 +101,7 @@ const benchmarks = {
       { name: 'Fast-WAM-IDM', score: 71.36, cells: ['71.36', '46.22', '69.10', '61.77', '81.51'] },
       { name: 'RIFT', score: 81.07, cells: ['81.07', '59.97', '77.48', '81.64', '82.56'] },
     ],
-    protocol: 'One rollout per variant, initial-state index 0, benchmark-provided instructions, and no further training. Overall is the task-weighted success rate over all 10,030 variants, not an unweighted average of categories. Bars are point estimates. Selected perturbation categories are shown; see paper Table 6 for the full breakdown.',
+    protocol: 'We ran one rollout per variant using initial-state index 0 and the benchmark instructions, with no further training. Each of the 10,030 variants contributes equally to overall success. Bars show point estimates for the overall result and four perturbation categories. Table 6 gives the full breakdown.',
     note: b => {
       const leads = b.chart.columns.map(column => leadOver(b, column.cell));
       const names = [...new Set(leads.map(lead => lead.name))];
@@ -111,7 +111,7 @@ const benchmarks = {
     chart: {
       type: 'matrix', kind: 'bar', label: 'success rate overall and in four perturbation categories', lead: true,
       columns: [
-        { cell: 0, title: 'Overall', note: 'task-weighted', domain: [0, 100], ticks: [0, 50, 100], unit: '%' },
+        { cell: 0, title: 'Overall', note: 'all variants', domain: [0, 100], ticks: [0, 50, 100], unit: '%' },
         { cell: 1, title: 'Camera', domain: [0, 100], ticks: [0, 50, 100], unit: '%', divider: true },
         { cell: 2, title: 'Robot', domain: [0, 100], ticks: [0, 50, 100], unit: '%' },
         { cell: 3, title: 'Noise', domain: [0, 100], ticks: [0, 50, 100], unit: '%' },
@@ -146,7 +146,7 @@ const benchmarks = {
       { name: 'LingBot-VA', score: 91.4, cells: ['92.4', '91.4', 'Yes', 'Yes'] },
       { name: 'RIFT', score: 92.6, cells: ['92.9', '92.6', 'Yes', 'No'] },
     ],
-    protocol: '100 evaluation trials per task in each setting, with one checkpoint per method. The matched Fast-WAM / Joint / PFD / RIFT family uses 2,500 clean-scene and 25,000 randomized demonstrations; LingBot-VA additionally uses external embodied pretraining. Dots are point estimates. Source: paper Table 2.',
+    protocol: 'We evaluated one checkpoint per method over 100 trials per task in each setting (Table 2). Fast-WAM, Fast-WAM-Joint, PFD, and RIFT use 2,500 clean and 25,000 randomized demonstrations. LingBot-VA also uses external embodied pretraining. Dots show point estimates.',
     order: ['Fast-WAM', 'PFD', 'Fast-WAM-Joint', 'RIFT', 'LingBot-VA'],
     note: b => {
       const rift = rowOf(b, 'RIFT');
@@ -181,15 +181,15 @@ const benchmarks = {
       { name: 'Fast-WAM-Joint', score: 4.78, cells: ['4.78', '239 / 5,000', 'Yes', 'Yes'] },
       { name: 'RIFT', score: 5.62, cells: ['5.62', '281 / 5,000', 'Yes', 'No'] },
     ],
-    protocol: '50 tasks. Each model trains only on 50 clean demonstrations per task (2,500 total), then evaluates directly on 100 randomized episodes per task (5,000 total), without further training. Overall success averages the 50 equally weighted tasks. This is a separate clean-to-random protocol from the RoboTwin 2.0 tab, which includes randomized training demonstrations. All three methods have low absolute success under this shift. Bars show point estimates. Source: latest manuscript appendix, 28 October 2026.',
+    protocol: 'Each method trains on 50 clean demonstrations per task (2,500 total). We then evaluate it on 100 randomized episodes per task (5,000 total) without further training. Overall success is the mean across all 50 tasks. The standard RoboTwin 2.0 evaluation also uses randomized demonstrations during training.',
     note: b => {
       const top = b.chart.columns[0].domain[1];
-      return `All three methods stay below ${top}%, so the axis starts at zero and ends at ${top}%; on a 0–100% axis every bar would be a sliver.`;
+      return `All three methods succeed in fewer than ${top}% of randomized episodes after training on clean scenes alone. Bars show point estimates.`;
     },
     chart: {
       type: 'matrix', kind: 'bar', label: 'success rate on randomized scenes after training on clean scenes',
       columns: [
-        { cell: 0, title: 'Success on randomized scenes', note: 'axis 0–6%, fitted to the data', domain: [0, 6], ticks: [0, 2, 4, 6], unit: '%', fit: true },
+        { cell: 0, title: 'Success on randomized scenes', note: 'axis 0–6%', domain: [0, 6], ticks: [0, 2, 4, 6], unit: '%', fit: true },
       ],
     },
   },

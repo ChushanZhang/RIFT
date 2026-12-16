@@ -93,7 +93,7 @@
     </section>
 
     <section id="results" class="section wrap" aria-labelledby="results-title">
-      <div class="section-heading"><p class="eyebrow">03 / RESULTS</p><h2 id="results-title">Success rates and inference latency</h2><p>Simulation and real-world results, including clean-to-random transfer from the latest manuscript appendix. Every baseline except LingBot-VA, a different architecture with embodied pretraining, shares RIFT’s <span class="nowrap">Wan2.2-5B</span> <span class="nowrap">Fast-WAM</span> backbone.</p></div>
+      <div class="section-heading"><p class="eyebrow">03 / RESULTS</p><h2 id="results-title">Success rates and inference latency</h2><p>We evaluate RIFT in simulation and on a real robot. The RoboTwin experiments include a clean-to-random transfer test. Every baseline except LingBot-VA, a different architecture with embodied pretraining, shares RIFT’s <span class="nowrap">Wan2.2-5B</span> <span class="nowrap">Fast-WAM</span> backbone.</p></div>
       <div class="segmented" role="tablist" aria-label="Evaluation benchmark">
         <button id="tab-libero" role="tab" aria-selected="true" aria-controls="result-panel" data-benchmark="libero" tabindex="0">LIBERO</button>
         <button id="tab-plus" role="tab" aria-selected="false" aria-controls="result-panel" data-benchmark="plus" tabindex="-1">LIBERO-Plus</button>
@@ -166,8 +166,8 @@
           </div>
         </details>
       </div>
-      <noscript><p>Interactive benchmark tables require JavaScript. <a href="https://arxiv.org/html/2608.11521v3#S5">Read results in the released paper.</a> <a href="assets/data/robotwin-c2r.csv" download>Download the latest C2R results as CSV.</a></p></noscript>
-      <a class="text-link" href="https://arxiv.org/html/2608.11521v3#S5" target="_blank" rel="noopener">Released paper: evaluation protocols and results <span aria-hidden="true">↗</span></a>
+      <noscript><p>Interactive benchmark tables require JavaScript. <a href="https://arxiv.org/html/2608.11521v3#S5">Read the evaluation results in the paper.</a> <a href="assets/data/robotwin-c2r.csv" download>Download per-task C2R results (CSV).</a></p></noscript>
+      <a class="text-link" href="https://arxiv.org/html/2608.11521v3#S5" target="_blank" rel="noopener">Read the main results in Section 5 of the paper <span aria-hidden="true">↗</span></a>
     </section>
 
     <section id="futures" class="section future-section" aria-labelledby="futures-title">
@@ -181,7 +181,7 @@
       </div>
     </section>
 
-    <section id="resources" class="section wrap resources-section" aria-labelledby="resources-title"><div class="section-heading"><p class="eyebrow">05 / RESOURCES</p><h2 id="resources-title">Code, checkpoints, and datasets</h2></div><div class="resource-grid"><a href="https://github.com/ChushanZhang/RIFT" target="_blank" rel="noopener"><span>01 / IMPLEMENTATION</span><h3>Source code <span aria-hidden="true">↗</span></h3><p>Training, data preparation, and evaluation instructions.</p></a><a href="https://huggingface.co/PoopBear/RIFT" target="_blank" rel="noopener"><span>02 / CHECKPOINTS</span><h3>Model checkpoints <span aria-hidden="true">↗</span></h3><p>Released weights and matching configurations.</p></a><div><span>03 / TRAINING DATA</span><h3>Benchmark datasets</h3><p>The FastWAM-preprocessed data used by the release.</p><div class="data-links"><a href="https://huggingface.co/datasets/yuanty/LIBERO-fastwam" target="_blank" rel="noopener">LIBERO ↗</a><a href="https://huggingface.co/datasets/yuanty/robotwin2.0-fastwam" target="_blank" rel="noopener">RoboTwin ↗</a></div></div></div></section>
+    <section id="resources" class="section wrap resources-section" aria-labelledby="resources-title"><div class="section-heading"><p class="eyebrow">05 / RESOURCES</p><h2 id="resources-title">Code, checkpoints, and datasets</h2></div><div class="resource-grid"><a href="https://github.com/ChushanZhang/RIFT" target="_blank" rel="noopener"><span>01 / IMPLEMENTATION</span><h3>Source code <span aria-hidden="true">↗</span></h3><p>Training, data preparation, and evaluation instructions.</p></a><a href="https://huggingface.co/PoopBear/RIFT" target="_blank" rel="noopener"><span>02 / CHECKPOINTS</span><h3>Model checkpoints <span aria-hidden="true">↗</span></h3><p>Released weights and matching configurations.</p></a><div><span>03 / TRAINING DATA</span><h3>Benchmark datasets</h3><p>LIBERO and RoboTwin training data preprocessed for Fast-WAM.</p><div class="data-links"><a href="https://huggingface.co/datasets/yuanty/LIBERO-fastwam" target="_blank" rel="noopener">LIBERO ↗</a><a href="https://huggingface.co/datasets/yuanty/robotwin2.0-fastwam" target="_blank" rel="noopener">RoboTwin ↗</a></div></div></div></section>
 
     <section id="citation" class="wrap citation-section" aria-labelledby="citation-title"><div class="citation-heading"><h2 id="citation-title">Citation</h2><button id="copy-citation" class="button" type="button">Copy BibTeX</button></div><pre><code id="bibtex">@article{zhang2026rift,
   title={Keep the Future, Drop the Rollout: RIFT for World Action Models},
