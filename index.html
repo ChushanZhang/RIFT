@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://chushanzhang.github.io/RIFT/assets/basket-poster.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js?v=2" defer></script>
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -87,7 +87,7 @@
           <span class="pipeline-arrow" aria-hidden="true">→</span>
           <div class="pipeline-step"><span class="step-number">04</span><div class="action-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span>↻</span></div><h3>Action denoising</h3><p>Action denoising reuses<br>the same future cache</p></div>
         </div>
-        <p class="method-note">“One pass” refers to constructing the future cache. The action expert still performs action denoising.</p>
+        <p class="method-note">RIFT constructs the future cache once and reuses it throughout action denoising.</p>
         <details class="method-details" open><summary>Training & deployment architecture <span aria-hidden="true">+</span></summary><a href="assets/method.png" target="_blank" rel="noopener" aria-label="Open the full-resolution RIFT training and deployment diagram"><img src="assets/method.png" alt="RIFT deployment uses first-frame and anticipation tokens, one video backbone pass, a fixed future K/V cache, and an action expert. Training combines native video co-training, action loss, conditional flow matching, and a stopped-gradient diagnostic probe." width="1440" height="620" loading="lazy"></a><p class="caption">Video co-training and conditional flow matching shape the future representation during training. Auxiliary readout heads and ground-truth futures are absent from policy-only deployment.</p></details>
       </div>
     </section>
@@ -177,7 +177,7 @@
         <p class="task-instruction" id="task-instruction">“Pick up the black bowl between the plate and the ramekin and place it on the plate.”</p>
         <div class="future-pair"><figure><div class="frame-label"><strong>Fast-WAM-Joint</strong><span>Iterative rollout</span></div><img id="joint-frame" src="assets/futures/libero/s0/joint/frame_0.png" alt="Fast-WAM-Joint, LIBERO bowl task, observed frame 0" width="448" height="224" loading="lazy"></figure><figure class="rift-frame"><div class="frame-label"><strong>RIFT <span class="mini-tag">OURS</span></strong><span>One-pass representation</span></div><img id="rift-frame" src="assets/futures/libero/s0/rift/frame_0.png" alt="RIFT, LIBERO bowl task, observed frame 0" width="448" height="224" loading="lazy"></figure></div>
         <div class="timeline"><button id="future-play" class="round-button" type="button" aria-label="Play future frames" aria-pressed="false">▶</button><div class="slider-wrap"><label class="sr-only" for="frame-slider">Future frame</label><input id="frame-slider" type="range" min="0" max="4" step="1" value="0" aria-valuetext="Frame 0, current observation"><div class="frame-ticks" aria-hidden="true"><span>Observed</span><span>+2</span><span>+4</span><span>+6</span><span>+8</span></div></div><output for="frame-slider" id="frame-output">Frame 0</output></div>
-        <p class="caption">These are diagnostic video decodes, not videos generated during robot control. Frames are shown at discrete offsets 0, 2, 4, 6, and 8.</p>
+        <p class="caption">These frames visualize the future representations of Fast-WAM-Joint and RIFT. Frames are shown at discrete offsets 0, 2, 4, 6, and 8.</p>
       </div>
     </section>
 

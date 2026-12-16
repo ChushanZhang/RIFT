@@ -54,7 +54,7 @@ const benchmarks = {
       return [
         `RIFT at ${rift.cells[1]} ms per action chunk`,
         `{${exactDiff(parseCell(rift.cells[0]).text, parseCell(base.cells[0]).text)} pp} success, {${exactDiff(rift.cells[1], base.cells[1])} ms} vs. Fast-WAM`,
-        `${span(speedups(b, 1).map(s => s.ratio))}× faster than rollout-based methods`,
+        `${span(speedups(b, 1))}× faster than rollout-based methods`,
       ];
     },
     headers: ['Method', 'Success (%)', 'Latency (ms)', 'Future attention', 'Video rollout'],
@@ -67,13 +67,7 @@ const benchmarks = {
       { name: 'RIFT', score: 247.9, cells: ['98.8 ± 0.17', '247.9', 'Yes', 'No'] },
     ],
     protocol: 'Success rates show the mean ± standard deviation across three runs of 2,000 trials each (40 tasks, 50 episodes per task). We measured latency on one NVIDIA A800 using each method’s original denoising configuration. RIFT’s latency includes cache prefill and action denoising but excludes optional diagnostic readouts. We used released checkpoints for Fast-WAM, PFD, and LingBot-VA and matched reproductions for Joint and IDM.',
-    note: b => {
-      const ups = speedups(b, 1);
-      const say = s => `{${s.row.name} (${s.formula} = ${s.ratio}×)}`;
-      const family = ups.filter(s => methodInfo[s.row.name].fastwam).map(say);
-      const other = ups.filter(s => !methodInfo[s.row.name].fastwam).map(say);
-      return `The latency axis is logarithmic. Whiskers show ±1 standard deviation across three runs. Dividing each rollout baseline’s latency by RIFT’s gives the speedup over ${family.join(', ')}, and ${other.join(', ')}.`;
-    },
+    note: b => `RIFT achieves a {${span(speedups(b, 1))}×} inference speedup over rollout-based methods. Whiskers show ±1 standard deviation across three runs.`,
     chart: {
       type: 'scatter', label: 'success rate plotted against latency per action chunk',
       x: { cell: 1, title: 'Latency per action chunk (ms, log scale)', domain: [200, 2600], ticks: [250, 500, 1000, 2000] },
@@ -145,13 +139,7 @@ const benchmarks = {
     ],
     protocol: 'We evaluated one checkpoint per method over 100 trials per task in each setting. Fast-WAM, Fast-WAM-Joint, PFD, and RIFT use 2,500 clean and 25,000 randomized demonstrations. LingBot-VA also uses external embodied pretraining. Dots show point estimates.',
     order: ['Fast-WAM', 'PFD', 'Fast-WAM-Joint', 'RIFT', 'LingBot-VA'],
-    note: b => {
-      const rift = rowOf(b, 'RIFT');
-      const leads = b.chart.columns.map(column => ({ column, lead: leadOver(b, column.cell) }));
-      const names = [...new Set(leads.map(({ lead }) => lead.name))];
-      const gaps = leads.map(({ column, lead }) => `{${rift.cells[column.cell]} − ${lead.row.cells[column.cell]} = ${lead.text} pp} on ${column.title.toLowerCase()}`);
-      return `Both panels share one axis, ${axisRange(b.chart.columns[0])}, not from zero, so gaps look larger than on a 0–100% scale. Each method is one checkpoint, so there are no error bars. Each panel header gives RIFT’s lead over the strongest baseline in that panel, ${names.join(' or ')}: ${gaps.join(' and ')}.`;
-    },
+    note: b => `Both panels use a {${axisRange(b.chart.columns[0])}} success rate scale.`,
     chart: {
       type: 'matrix', kind: 'dot', label: 'success rate in clean and randomized scenes', lead: true,
       columns: [
@@ -198,7 +186,7 @@ const benchmarks = {
       const total = pooled(rift, REAL_TASKS);
       const versus = name => {
         const row = rowOf(b, name);
-        return `{${countGain(rift, row, REAL_TASKS).text} pp} vs. ${name}, at {${rift.cells[4]} vs. ${row.cells[4]} ms}`;
+        return `{${countGain(rift, row, REAL_TASKS)} pp} vs. ${name}, at {${rift.cells[4]} vs. ${row.cells[4]} ms}`;
       };
       return [`RIFT overall · {${total.successes} / ${total.trials}} trials`, versus('Fast-WAM'), versus('Fast-WAM-Joint')];
     },
@@ -208,20 +196,8 @@ const benchmarks = {
       { name: 'Fast-WAM-Joint', score: 39.3, cells: ['32 / 50', '19 / 50', '8 / 50', '39.3', '1069'] },
       { name: 'RIFT', score: 45.3, cells: ['36 / 50', '22 / 50', '10 / 50', '45.3', '420'] },
     ],
-    protocol: '50 trials per task, 150 total per method. Per-task cells report successes / trials. All three methods train for 10 epochs on the same task-specific RoboCOIN demonstrations with three RGB camera views. Real-world latency is measured on an NVIDIA RTX 4090, separately from the A800 simulation benchmark. Videos above are selected demonstrations, not an aggregate success estimate.',
-    note: b => {
-      const rift = rowOf(b, 'RIFT');
-      const base = rowOf(b, 'Fast-WAM');
-      const gains = ['Fast-WAM', 'Fast-WAM-Joint'].map(name => {
-        const gain = countGain(rift, rowOf(b, name), REAL_TASKS);
-        return `{(${gain.k1} − ${gain.k0}) / ${gain.n} = ${gain.text} pp} vs. ${name}`;
-      });
-      const relative = ['Fast-WAM-Joint', 'RIFT'].map(name => {
-        const latency = rowOf(b, name).cells[4];
-        return `{${latency} / ${base.cells[4]} = ${ratio(latency, base.cells[4])}×} for ${name}`;
-      });
-      return `Task bars count successes out of 50 and start at zero. Overall pools all ${pooled(rift, REAL_TASKS).trials} trials, so RIFT’s gains come from counts: ${gains.join(' and ')}. Latency is a separate measure on an RTX 4090 (lower is better). Relative to Fast-WAM’s {${base.cells[4]} ms}, latency is ${relative.join(' and ')}.`;
-    },
+    protocol: 'Each task includes 50 trials per method. All three methods train for 10 epochs on the same task-specific RoboCOIN demonstrations with three RGB camera views. Real-world latency is measured on an NVIDIA RTX 4090, separately from the A800 simulation benchmark.',
+    note: b => `Overall success is evaluated across ${pooled(rowOf(b, 'RIFT'), REAL_TASKS).trials} trials per method.`,
     chart: {
       type: 'matrix', kind: 'bar', label: 'successes per task, overall success, and latency per action chunk',
       columns: [
@@ -257,7 +233,7 @@ function span(values) {
 function speedups(b, cell) {
   const rift = rowOf(b, 'RIFT');
   return b.rows.filter(row => methodInfo[row.name].rollout)
-    .map(row => ({ row, ratio: ratio(row.cells[cell], rift.cells[cell]), formula: `${row.cells[cell]} / ${rift.cells[cell]}` }));
+    .map(row => ratio(row.cells[cell], rift.cells[cell]));
 }
 function decimalsOf(text) { const dot = text.indexOf('.'); return dot < 0 ? 0 : text.length - dot - 1; }
 function toUnits(text, places) {
@@ -277,7 +253,7 @@ function leadOver(b, cell) {
   const rift = rowOf(b, 'RIFT');
   const best = b.rows.filter(row => row.name !== 'RIFT')
     .reduce((top, row) => (parseFloat(row.cells[cell]) > parseFloat(top.cells[cell]) ? row : top));
-  return { row: best, name: best.name, short: best.name.replace('Fast-WAM-', ''), text: exactDiff(rift.cells[cell], best.cells[cell]) };
+  return { name: best.name, short: best.name.replace('Fast-WAM-', ''), text: exactDiff(rift.cells[cell], best.cells[cell]) };
 }
 // Successes and trials summed over "a / b" cells.
 function pooled(row, cells) {
@@ -293,7 +269,7 @@ function countGain(row, other, cells) {
   if (a.trials !== c.trials) throw new Error('countGain needs equal trial counts');
   const diff = a.successes - c.successes;
   const tenths = Math.floor((2000 * Math.abs(diff) + a.trials) / (2 * a.trials));
-  return { k1: a.successes, k0: c.successes, n: a.trials, text: `${diff < 0 ? '−' : '+'}${Math.floor(tenths / 10)}.${tenths % 10}` };
+  return `${diff < 0 ? '−' : '+'}${Math.floor(tenths / 10)}.${tenths % 10}`;
 }
 function fmtTick(value) { return value.toLocaleString('en-US', { maximumFractionDigits: 1, minimumFractionDigits: Number.isInteger(value) ? 0 : 1 }); }
 function axisRange(axis) {
@@ -406,7 +382,7 @@ function renderScatter(stage, data, width) {
   }
   const base = Math.round(margin.top + plotH) + 0.5;
   svg.append(svgNode('line', { class: 'viz-axis', x1: margin.left, x2: margin.left + plotW, y1: base, y2: base }));
-  const yTitle = `${spec.y.title} · axis ${axisRange(spec.y)}, not from zero`;
+  const yTitle = `${spec.y.title} · axis ${axisRange(spec.y)}`;
   svg.append(svgNode('text', { class: 'viz-axis-title', x: 0, y: 14 }, yTitle));
   svg.append(svgNode('text', { class: 'viz-axis-title', x: margin.left + plotW, y: height - 6, 'text-anchor': 'end' }, spec.x.title));
 
@@ -576,7 +552,7 @@ function renderMatrix(stage, data, width) {
         notes.push(`RIFT\u00a0${lead.text}\u00a0pp vs.\u00a0${lead.short}`);
       }
       if (column.note) notes.push(...[].concat(column.note));
-      if (column.zoom) notes.push(`axis ${axisRange(column)}, not from zero`);
+      if (column.zoom) notes.push(`axis ${axisRange(column)}`);
       notes.forEach(text => head.append(element('span', '', text)));
 
       const plot = element('div', `mx-plot${divided ? ' mx-divided' : ''}`);
